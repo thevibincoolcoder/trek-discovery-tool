@@ -376,3 +376,396 @@ dd {
     min-height: 0;
   }
 }
+
+/* ---------- View switch ---------- */
+
+.viewSwitch {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 26px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(8, 32, 30, 0.42);
+  border: 1px solid rgba(248, 251, 246, 0.22);
+}
+
+.viewSwitch button {
+  border: 0;
+  cursor: pointer;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(248, 251, 246, 0.78);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.viewSwitch button:hover {
+  color: #f8fbf6;
+  background: rgba(248, 251, 246, 0.12);
+}
+
+.viewSwitch button.isActive {
+  background: #d28c52;
+  color: #14322d;
+}
+
+/* ---------- The trekking year ---------- */
+
+.atlas {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 46px 24px 72px;
+}
+
+.atlasIntro h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  letter-spacing: -0.015em;
+}
+
+.atlasLede {
+  margin: 0;
+  max-width: 62ch;
+  color: #47635c;
+  line-height: 1.6;
+}
+
+.atlasBody {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.atlasStage {
+  background: #0d2b29;
+  border-radius: 26px;
+  padding: 18px 18px 14px;
+  border: 1px solid rgba(18, 58, 55, 0.5);
+  box-shadow: 0 26px 50px -30px rgba(9, 40, 37, 0.85);
+}
+
+.wheel {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.monthSector {
+  cursor: pointer;
+  outline: none;
+}
+
+.monthSector path {
+  transition: fill 160ms ease, stroke 160ms ease;
+}
+
+.monthSector:hover path {
+  fill: rgba(224, 162, 98, 0.7);
+}
+
+.monthSector:focus-visible path {
+  stroke: #f3d3ae;
+  stroke-width: 2;
+}
+
+.monthLabel {
+  fill: #dbe9e0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.monthLabel.isActive {
+  fill: #14322d;
+}
+
+.guideLabel {
+  fill: rgba(219, 233, 224, 0.5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.ribbon {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 200ms ease;
+}
+
+.ribbon path {
+  transition: stroke-width 130ms ease;
+}
+
+.monthCount {
+  fill: rgba(219, 233, 224, 0.62);
+  font-size: 10px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.monthCount.isActive {
+  fill: rgba(20, 50, 45, 0.8);
+}
+
+.centreName {
+  fill: #f8fbf6;
+  font-size: 19px;
+  font-weight: 800;
+  text-anchor: middle;
+  letter-spacing: -0.01em;
+}
+
+.centreValue {
+  fill: #f8fbf6;
+  font-size: 46px;
+  font-weight: 800;
+  text-anchor: middle;
+  letter-spacing: -0.02em;
+}
+
+.centreLabel {
+  fill: rgba(219, 233, 224, 0.72);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-anchor: middle;
+}
+
+.atlasLegend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 8px 6px;
+  border-top: 1px solid rgba(219, 233, 224, 0.14);
+  margin-top: 6px;
+}
+
+.legendGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.legendTitle {
+  color: rgba(219, 233, 224, 0.55);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #dbe9e0;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.legendItem i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.atlasLegend .resetButton {
+  align-self: flex-end;
+  margin-top: 2px;
+}
+
+.atlasPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 20px;
+}
+
+.atlasDetail,
+.atlasHint,
+.atlasList {
+  background: #fffdf7;
+  border: 1px solid rgba(24, 49, 47, 0.1);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 18px 34px -28px rgba(18, 58, 55, 0.6);
+}
+
+.atlasDetail {
+  border-top: 4px solid #d28c52;
+}
+
+.atlasDetail h3 {
+  margin: 0 0 4px;
+  font-size: 1.24rem;
+  letter-spacing: -0.01em;
+}
+
+.atlasHint strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.atlasHint p {
+  margin: 0 0 10px;
+  color: #47635c;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.atlasHint p:last-child {
+  margin-bottom: 0;
+}
+
+.monthStrip {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  margin: 16px 0 14px;
+}
+
+.pip {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 5px;
+  background: rgba(24, 49, 47, 0.08);
+  color: rgba(24, 49, 47, 0.4);
+  font-size: 0.66rem;
+  font-weight: 800;
+}
+
+.pip.isOn {
+  color: #14322d;
+}
+
+.atlasList {
+  padding: 16px 8px 8px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.atlasListHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 12px 10px;
+  border-bottom: 1px solid rgba(24, 49, 47, 0.1);
+}
+
+.atlasListHead h4 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.atlasListHead span {
+  color: #d28c52;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.atlasList ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.atlasListItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.atlasListItem:hover {
+  background: rgba(118, 159, 143, 0.16);
+}
+
+.atlasListItem.isSelected {
+  background: rgba(210, 140, 82, 0.2);
+}
+
+.atlasListItem i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.itemName {
+  font-size: 0.87rem;
+  font-weight: 650;
+}
+
+.itemMeta {
+  margin-left: auto;
+  color: #6c8880;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 960px) {
+  .atlasBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atlasPanel {
+    position: static;
+  }
+}
+
+.detailHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pinBadge {
+  flex: none;
+  border: 0;
+  cursor: pointer;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(210, 140, 82, 0.18);
+  color: #a2612c;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pinBadge:hover {
+  background: rgba(210, 140, 82, 0.32);
+}
+
+.centreSeasons {
+  fill: rgba(219, 233, 224, 0.6);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
